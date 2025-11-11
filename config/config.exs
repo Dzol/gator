@@ -46,7 +46,8 @@ config :spark,
 
 config :gator,
   ecto_repos: [Gator.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  ash_domains: [Gator.Content]
 
 # Configures the endpoint
 config :gator, GatorWeb.Endpoint,
