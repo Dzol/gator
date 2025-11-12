@@ -8,6 +8,7 @@ defmodule Gator.Content.Story do
 
   actions do
     create :submit do
+      primary? true
       accept [:title, :blurb, :link]
     end
 
@@ -16,7 +17,19 @@ defmodule Gator.Content.Story do
     end
 
     read :list do
+      # This is the primary read action because it will be the most
+      # used
+      primary? true
       # e.g. sort by score, etc.
+    end
+
+    update :fix do
+      primary? true
+      accept [:title, :blurb, :link]
+    end
+
+    destroy :retract do
+      primary? true
     end
   end
 
