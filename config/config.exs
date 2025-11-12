@@ -24,6 +24,9 @@ config :spark,
     remove_parens?: true,
     "Ash.Resource": [
       section_order: [
+        :authentication,
+        :token,
+        :user_identity,
         :postgres,
         :resource,
         :code_interface,
@@ -47,7 +50,7 @@ config :spark,
 config :gator,
   ecto_repos: [Gator.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [Gator.Content]
+  ash_domains: [Gator.Accounts, Gator.Content]
 
 # Configures the endpoint
 config :gator, GatorWeb.Endpoint,

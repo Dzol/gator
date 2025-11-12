@@ -15,7 +15,8 @@ defmodule Gator.Application do
       # Start a worker by calling: Gator.Worker.start_link(arg)
       # {Gator.Worker, arg},
       # Start to serve requests, typically the last entry
-      GatorWeb.Endpoint
+      GatorWeb.Endpoint,
+      {AshAuthentication.Supervisor, [otp_app: :gator]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

@@ -1,4 +1,6 @@
 import Config
+config :gator, token_signing_secret: "H5GapWm73aM129aJwAQlFWWEInb2wiL9"
+config :bcrypt_elixir, log_rounds: 1
 config :ash, policies: [show_policy_breakdowns?: true], disable_async?: true
 
 # Configure your database
