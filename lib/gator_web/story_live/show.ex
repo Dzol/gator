@@ -6,8 +6,8 @@ defmodule GatorWeb.StoryLive.Show do
     ~H"""
     <Layouts.app flash={@flash}>
       <.header>
-        Story {@story.id}
-        <:subtitle>This is a story record from your database.</:subtitle>
+        {@story.title}
+        <:subtitle>{@story.link}</:subtitle>
 
         <:actions>
           <.button navigate={~p"/stories"}>
@@ -20,7 +20,7 @@ defmodule GatorWeb.StoryLive.Show do
       </.header>
 
       <.list>
-        <:item title="Id">{@story.id}</:item>
+        <:item title="Blurb">{@story.blurb}</:item>
       </.list>
     </Layouts.app>
     """

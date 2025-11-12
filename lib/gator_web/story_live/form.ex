@@ -20,7 +20,7 @@ defmodule GatorWeb.StoryLive.Form do
           field={@form[:blurb]}
           type="text"
           label="Blurb"
-        /><.input field={@form[:link]} type="text" label="Link" />
+        /><.input field={@form[:link]} type="url" label="Link" />
 
         <.button phx-disable-with="Saving..." variant="primary">Save Story</.button>
         <.button navigate={return_path(@return_to, @story)}>Cancel</.button>

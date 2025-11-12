@@ -6,7 +6,10 @@ defmodule GatorWeb.StoryLive.Index do
     ~H"""
     <Layouts.app flash={@flash}>
       <.header>
-        Listing Stories
+        <div class="flex flex-row space-x-4">
+          <div class="text-3xl">🐊</div>
+          <div>Listing Stories</div>
+        </div>
         <:actions>
           <.button variant="primary" navigate={~p"/stories/new"}>
             <.icon name="hero-plus" /> New Story
@@ -19,7 +22,8 @@ defmodule GatorWeb.StoryLive.Index do
         rows={@streams.stories}
         row_click={fn {_id, story} -> JS.navigate(~p"/stories/#{story}") end}
       >
-        <:col :let={{_id, story}} label="Id">{story.id}</:col>
+	<:col :let={{_id, story}} label="Title">{story.title}</:col>
+	<:col :let={{_id, story}} label="Link">{story.link}</:col>
 
         <:action :let={{_id, story}}>
           <div class="sr-only">
