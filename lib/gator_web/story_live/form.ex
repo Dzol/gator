@@ -10,17 +10,10 @@ defmodule GatorWeb.StoryLive.Form do
         <:subtitle>Use this form to manage story records in your database.</:subtitle>
       </.header>
 
-      <.form
-        for={@form}
-        id="story-form"
-        phx-change="validate"
-        phx-submit="save"
-      >
-        <.input field={@form[:title]} type="text" label="Title" /><.input
-          field={@form[:blurb]}
-          type="text"
-          label="Blurb"
-        /><.input field={@form[:link]} type="url" label="Link" />
+      <.form for={@form} id="story-form" phx-change="validate" phx-submit="save">
+        <.input field={@form[:title]} type="text" label="Title" />
+        <.input field={@form[:blurb]} type="text" label="Blurb" />
+        <.input field={@form[:link]} type="url" label="Link" />
 
         <.button phx-disable-with="Saving..." variant="primary">Save Story</.button>
         <.button navigate={return_path(@return_to, @story)}>Cancel</.button>

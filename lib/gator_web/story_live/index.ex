@@ -22,8 +22,8 @@ defmodule GatorWeb.StoryLive.Index do
         rows={@streams.stories}
         row_click={fn {_id, story} -> JS.navigate(~p"/stories/#{story}") end}
       >
-	<:col :let={{_id, story}} label="Title">{story.title}</:col>
-	<:col :let={{_id, story}} label="Link">{story.link}</:col>
+        <:col :let={{_id, story}} label="Title">{story.title}</:col>
+        <:col :let={{_id, story}} label="Link">{story.link}</:col>
 
         <:action :let={{_id, story}}>
           <div class="sr-only">
