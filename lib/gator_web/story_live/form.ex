@@ -12,7 +12,7 @@ defmodule GatorWeb.StoryLive.Form do
 
       <.form for={@form} id="story-form" phx-change="validate" phx-submit="save">
         <.input field={@form[:title]} type="text" label="Title" />
-        <.input field={@form[:blurb]} type="text" label="Blurb" />
+        <.input field={@form[:blurb]} type="textarea" label="Blurb" />
         <.input field={@form[:link]} type="url" label="Link" />
 
         <.button phx-disable-with="Saving..." variant="primary">Save Story</.button>

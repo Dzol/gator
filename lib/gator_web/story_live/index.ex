@@ -6,9 +6,9 @@ defmodule GatorWeb.StoryLive.Index do
     ~H"""
     <Layouts.app flash={@flash}>
       <.header>
-        <div class="flex flex-row space-x-4">
+        <div class="flex flex-row space-x-4 items-center">
           <div class="text-3xl">🐊</div>
-          <div>Listing Stories</div>
+          <div>Welcome; Gator Is A Link Aggregator</div>
         </div>
         <:actions>
           <.button variant="primary" navigate={~p"/stories/new"}>
@@ -17,31 +17,39 @@ defmodule GatorWeb.StoryLive.Index do
         </:actions>
       </.header>
 
-      <.table
-        id="stories"
-        rows={@streams.stories}
-        row_click={fn {_id, story} -> JS.navigate(~p"/stories/#{story}") end}
-      >
-        <:col :let={{_id, story}} label="Title">{story.title}</:col>
-        <:col :let={{_id, story}} label="Link">{story.link}</:col>
+      <ul class="list bg-base-100">
+        <%= for {id, story} <- @streams.stories do %>
+          <li class="list-row">
+            <div hidden></div>
 
-        <:action :let={{_id, story}}>
-          <div class="sr-only">
-            <.link navigate={~p"/stories/#{story}"}>Show</.link>
-          </div>
+            <div>
+              <div>{story.title}</div>
+              <div class="text-xs text-blue-600 hover:text-blue-800 hover:underline hover:cursor-pointer">
+                {story.link}
+              </div>
+            </div>
 
-          <.link navigate={~p"/stories/#{story}/edit"}>Edit</.link>
-        </:action>
+            <p class="list-col-wrap text-xs">
+              {story.blurb}
+            </p>
 
-        <:action :let={{id, story}}>
-          <.link
-            phx-click={JS.push("delete", value: %{id: story.id}) |> hide("##{id}")}
-            data-confirm="Are you sure?"
-          >
-            Delete
-          </.link>
-        </:action>
-      </.table>
+            <div class="sr-only">
+              <.link navigate={~p"/stories/#{story}"}>Show</.link>
+            </div>
+
+            <.link navigate={~p"/stories/#{story}/edit"}>
+              <.icon name="hero-pencil-square" />
+            </.link>
+
+            <.link
+              phx-click={JS.push("delete", value: %{id: story.id}) |> hide("##{id}")}
+              data-confirm="Are you sure?"
+            >
+              <.icon name="hero-trash" />
+            </.link>
+          </li>
+        <% end %>
+      </ul>
     </Layouts.app>
     """
   end
