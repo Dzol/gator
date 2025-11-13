@@ -1,10 +1,12 @@
 defmodule GatorWeb.StoryLive.Index do
   use GatorWeb, :live_view
 
+  on_mount {GatorWeb.LiveUserAuth, :live_user_optional}
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash}>
+    <Layouts.app flash={@flash} current_user={@current_user}>
       <.header>
         <div class="flex flex-row space-x-4 items-center">
           <div class="text-3xl">🐊</div>
@@ -17,13 +19,15 @@ defmodule GatorWeb.StoryLive.Index do
         </:actions>
       </.header>
 
-      <ul class="list bg-base-100">
+      <ul id="story-list" phx-update="stream" class="list bg-base-100">
         <%= for {id, story} <- @streams.stories do %>
-          <li class="list-row">
+          <li id={id} class="list-row">
             <div hidden></div>
 
             <div>
-              <div>{story.title}</div>
+              <div>
+                <span>{story.title}</span> <span class="text-xs">via {story.contributor.email}</span>
+              </div>
               <div class="text-xs text-blue-600 hover:text-blue-800 hover:underline hover:cursor-pointer">
                 {story.link}
               </div>

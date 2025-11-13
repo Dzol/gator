@@ -1,6 +1,8 @@
 defmodule GatorWeb.StoryLive.Show do
   use GatorWeb, :live_view
 
+  on_mount {GatorWeb.LiveUserAuth, :live_user_optional}
+
   @impl true
   def render(assigns) do
     ~H"""

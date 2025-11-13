@@ -9,18 +9,21 @@ defmodule Gator.Content.Story do
   actions do
     create :submit do
       primary? true
-      accept [:title, :blurb, :link]
+      argument :contributor_id, :uuid
+      accept [:contributor_id, :title, :blurb, :link]
+      change manage_relationship(:contributor_id, :contributor, type: :append)
     end
 
     read :open do
       # e.g. load comment thread, etc.
     end
 
-    read :list do
+    read :board do
       # This is the primary read action because it will be the most
       # used
       primary? true
       # e.g. sort by score, etc.
+      prepare build(load: [contributor: [:email]])
     end
 
     update :fix do
@@ -42,5 +45,9 @@ defmodule Gator.Content.Story do
 
     create_timestamp :inserted_at
     update_timestamp :updated_at
+  end
+
+  relationships do
+    belongs_to :contributor, Gator.Accounts.User
   end
 end

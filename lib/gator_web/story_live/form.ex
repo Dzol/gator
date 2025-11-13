@@ -1,10 +1,12 @@
 defmodule GatorWeb.StoryLive.Form do
   use GatorWeb, :live_view
 
+  on_mount {GatorWeb.LiveUserAuth, :live_user_required}
+
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash}>
+    <Layouts.app flash={@flash} current_user={@current_user}>
       <.header>
         {@page_title}
         <:subtitle>Use this form to manage story records in your database.</:subtitle>
@@ -50,6 +52,8 @@ defmodule GatorWeb.StoryLive.Form do
   end
 
   def handle_event("save", %{"story" => story_params}, socket) do
+    story_params = Map.put_new(story_params, "contributor_id", socket.assigns.current_user.id)
+
     case AshPhoenix.Form.submit(socket.assigns.form, params: story_params) do
       {:ok, story} ->
         notify_parent({:saved, story})
@@ -73,7 +77,8 @@ defmodule GatorWeb.StoryLive.Form do
       if story do
         AshPhoenix.Form.for_update(story, :fix, as: "story")
       else
-        AshPhoenix.Form.for_create(Gator.Content.Story, :submit, as: "story")
+        opts = [as: "story", actor: socket.assigns.current_user]
+        AshPhoenix.Form.for_create(Gator.Content.Story, :submit, opts)
       end
 
     assign(socket, form: to_form(form))

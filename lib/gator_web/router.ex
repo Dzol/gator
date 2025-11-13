@@ -6,23 +6,23 @@ defmodule GatorWeb.Router do
   import AshAuthentication.Plug.Helpers
 
   pipeline :browser do
-    plug :accepts, ["html"]
-    plug :fetch_session
-    plug :fetch_live_flash
-    plug :put_root_layout, html: {GatorWeb.Layouts, :root}
-    plug :protect_from_forgery
-    plug :put_secure_browser_headers
-    plug :load_from_session
+    plug(:accepts, ["html"])
+    plug(:fetch_session)
+    plug(:fetch_live_flash)
+    plug(:put_root_layout, html: {GatorWeb.Layouts, :root})
+    plug(:protect_from_forgery)
+    plug(:put_secure_browser_headers)
+    plug(:load_from_session)
   end
 
   pipeline :api do
-    plug :accepts, ["json"]
-    plug :load_from_bearer
-    plug :set_actor, :user
+    plug(:accepts, ["json"])
+    plug(:load_from_bearer)
+    plug(:set_actor, :user)
   end
 
   scope "/", GatorWeb do
-    pipe_through :browser
+    pipe_through(:browser)
 
     ash_authentication_live_session :authenticated_routes do
       # in each liveview, add one of the following at the top of the module:
@@ -35,44 +35,50 @@ defmodule GatorWeb.Router do
       #
       # If an authenticated user must *not* be present:
       # on_mount {GatorWeb.LiveUserAuth, :live_no_user}
+
+      live "/stories", StoryLive.Index, :index
+      live "/stories/new", StoryLive.Form, :new
+      live "/stories/:id/edit", StoryLive.Form, :edit
+
+      live "/stories/:id", StoryLive.Show, :show
+      live "/stories/:id/show/edit", StoryLive.Show, :edit
     end
   end
 
   scope "/", GatorWeb do
-    pipe_through :browser
+    pipe_through(:browser)
 
-    get "/", PageController, :home
+    get("/", PageController, :home)
 
-    live "/stories", StoryLive.Index, :index
-    live "/stories/new", StoryLive.Form, :new
-    live "/stories/:id/edit", StoryLive.Form, :edit
-
-    live "/stories/:id", StoryLive.Show, :show
-    live "/stories/:id/show/edit", StoryLive.Show, :edit
-    auth_routes AuthController, Gator.Accounts.User, path: "/auth"
-    sign_out_route AuthController
+    auth_routes(AuthController, Gator.Accounts.User, path: "/auth")
+    sign_out_route(AuthController)
 
     # Remove these if you'd like to use your own authentication views
-    sign_in_route register_path: "/register",
-                  reset_path: "/reset",
-                  auth_routes_prefix: "/auth",
-                  on_mount: [{GatorWeb.LiveUserAuth, :live_no_user}],
-                  overrides: [
-                    GatorWeb.AuthOverrides,
-                    Elixir.AshAuthentication.Phoenix.Overrides.DaisyUI
-                  ]
+    sign_in_route(
+      register_path: "/register",
+      reset_path: "/reset",
+      auth_routes_prefix: "/auth",
+      on_mount: [{GatorWeb.LiveUserAuth, :live_no_user}],
+      overrides: [
+        GatorWeb.AuthOverrides,
+        Elixir.AshAuthentication.Phoenix.Overrides.DaisyUI
+      ]
+    )
 
     # Remove this if you do not want to use the reset password feature
-    reset_route auth_routes_prefix: "/auth",
-                overrides: [
-                  GatorWeb.AuthOverrides,
-                  Elixir.AshAuthentication.Phoenix.Overrides.DaisyUI
-                ]
+    reset_route(
+      auth_routes_prefix: "/auth",
+      overrides: [
+        GatorWeb.AuthOverrides,
+        Elixir.AshAuthentication.Phoenix.Overrides.DaisyUI
+      ]
+    )
 
     # Remove this if you do not use the confirmation strategy
-    confirm_route Gator.Accounts.User, :confirm_new_user,
+    confirm_route(Gator.Accounts.User, :confirm_new_user,
       auth_routes_prefix: "/auth",
       overrides: [GatorWeb.AuthOverrides, Elixir.AshAuthentication.Phoenix.Overrides.DaisyUI]
+    )
 
     # Remove this if you do not use the magic link strategy.
     magic_sign_in_route(Gator.Accounts.User, :magic_link,
@@ -96,10 +102,10 @@ defmodule GatorWeb.Router do
     import Phoenix.LiveDashboard.Router
 
     scope "/dev" do
-      pipe_through :browser
+      pipe_through(:browser)
 
-      live_dashboard "/dashboard", metrics: GatorWeb.Telemetry
-      forward "/mailbox", Plug.Swoosh.MailboxPreview
+      live_dashboard("/dashboard", metrics: GatorWeb.Telemetry)
+      forward("/mailbox", Plug.Swoosh.MailboxPreview)
     end
   end
 end
